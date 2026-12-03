@@ -5,12 +5,12 @@ const PAGES=[['index.html','Home'],['about.html','About'],['skills.html','Skills
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const here=location.pathname.split('/').pop()||'index.html';
 const links=Object.entries(SITE.links).filter(([,v])=>v);
-document.body.insertAdjacentHTML('afterbegin',`<div class="progress" id="bar"></div><a class="skip" href="#main">Skip to content</a>
+if(!$('header.site'))document.body.insertAdjacentHTML('afterbegin',`<div class="progress" id="bar"></div><a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap"><a class="logo" href="index.html">Bharath<b>.</b>V</a>
 <nav aria-label="Main"><button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button><ul id="menu">
 ${PAGES.map(([h,t])=>`<li><a href="${h}"${h===here?' aria-current="page"':''}>${t}</a></li>`).join('')}
 <li><button class="icon-btn" id="theme" aria-label="Toggle dark mode">◐</button></li></ul></nav></div></header>`);
-document.body.insertAdjacentHTML('beforeend',`<button class="top" id="top" aria-label="Back to top">↑</button>
+if(!$('footer.site'))document.body.insertAdjacentHTML('beforeend',`<button class="top" id="top" aria-label="Back to top">↑</button>
 <footer class="site"><div class="wrap"><span>© ${new Date().getFullYear()} ${SITE.name}</span><span>
 <a href="mailto:${SITE.email}">${SITE.email}</a>${links.map(([k,v])=>` &nbsp; <a href="${v}" target="_blank" rel="noopener">${k}</a>`).join('')}</span></div></footer>`);
 
